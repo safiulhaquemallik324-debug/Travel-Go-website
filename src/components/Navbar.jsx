@@ -1,48 +1,81 @@
-import Link from "next/link";
+"use client";
 
-function Navbar() {
+import { useState } from "react";
+import Link from "next/link";
+import { Menu, X } from "lucide-react";
+
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
+
+  const closeMenu = () => setOpen(false);
+
   return (
-    <nav className="fixed top-0 left-0 w-full z-50 border-b border-white/10 bg-black/40 backdrop-blur-xl">
-      <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-        <Link href="/" className="text-2xl text-white font-extrabold tracking-tight">
+    <header className="fixed top-0 left-0 w-full z-50 bg-[#020617]/90 backdrop-blur-md border-b border-white/10">
+      <nav className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+        <Link href="/" className="text-2xl font-bold text-white">
           Travel<span className="text-sky-400">Go</span>
         </Link>
 
-        <ul className="hidden md:flex items-center gap-8 text-sm text-gray-300">
-          <li>
-            <Link href="/" className="hover:text-blue transition">
-              Home
-            </Link>
-          </li>
-
-          <li>
-            <Link href="/Destination" className="hover:text-blue transition">
-              Destinations
-            </Link>
-          </li>
-
-          <li>
-            <Link href="/About" className="hover:text-blue transition">
-              About
-            </Link>
-          </li>
-
-          <li>
-            <Link href="/Contact" className="hover:text-blue transition">
-              Contact
-            </Link>
-          </li>
-        </ul>
+        <div className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+          <Link href="/" className="hover:text-sky-400 transition">
+            Home
+          </Link>
+          <Link href="/Destination" className="hover:text-sky-400 transition">
+            Destinations
+          </Link>
+          <Link href="/About" className="hover:text-sky-400 transition">
+            About
+          </Link>
+          <Link href="/Contact" className="hover:text-sky-400 transition">
+            Contact
+          </Link>
+        </div>
 
         <Link
           href="/Contact"
-          className="px-5 py-2 rounded-full bg-sky-500 hover:bg-sky-400 text-white font-semibold transition"
+          className="hidden md:inline-flex px-5 py-2 rounded-full bg-sky-500 text-white font-semibold hover:bg-sky-600 transition"
         >
-          Book Trip
+          Book Now
         </Link>
-      </div>
-    </nav>
+
+        <button
+          onClick={() => setOpen(!open)}
+          className="md:hidden text-white p-2 rounded-lg border border-white/10"
+          aria-label="Toggle menu"
+        >
+          {open ? <X size={24} /> : <Menu size={24} />}
+        </button>
+      </nav>
+
+      {open && (
+        <div className="md:hidden bg-[#020617] border-t border-white/10 px-6 py-5">
+          <div className="flex flex-col gap-5 text-slate-300 font-medium">
+            <Link href="/" onClick={closeMenu} className="hover:text-sky-400 transition">
+              Home
+            </Link>
+
+            <Link href="/Destination" onClick={closeMenu} className="hover:text-sky-400 transition">
+              Destinations
+            </Link>
+
+            <Link href="/About" onClick={closeMenu} className="hover:text-sky-400 transition">
+              About
+            </Link>
+
+            <Link href="/Contact" onClick={closeMenu} className="hover:text-sky-400 transition">
+              Contact
+            </Link>
+
+            <Link
+              href="/Contact"
+              onClick={closeMenu}
+              className="w-full text-center px-5 py-3 rounded-full bg-sky-500 text-white font-semibold hover:bg-sky-600 transition"
+            >
+              Book Now
+            </Link>
+          </div>
+        </div>
+      )}
+    </header>
   );
 }
-
-export default Navbar;
